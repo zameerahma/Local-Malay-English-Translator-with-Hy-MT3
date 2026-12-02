@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="app-token" content="__APP_TOKEN__">
+  <title>Bahasa — Your private translator</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Bahasa home"><span class="brand-mark" aria-hidden="true">b.</span>bahasa<span class="brand-label">PRIVATE TRANSLATOR</span></a>
+      <span class="private-badge">SSH access · Your server</span>
+    </header>
+    <main>
+      <section class="intro">
+        <div><p class="eyebrow">WORDS WITHOUT BORDERS</p><h1>A little closer.<br><span>In every language.</span></h1><p class="subtitle">Translate between Bahasa Melayu, Malayalam, and English.<br class="desktop-break"> Your words are processed on your own server.</p></div>
+        <div class="language-art" aria-hidden="true"><span class="art-ms">Selamat datang</span><span class="art-ml" lang="ml">സ്വാഗതം</span><span class="art-en">Welcome.</span><span class="art-caption">THREE LANGUAGES. ONE SPACE.</span></div>
+      </section>
+
+      <section class="workspace" aria-label="Translation workspace">
+        <div class="workspace-top"><div class="tabs" role="tablist" aria-label="Input type">
+          <button id="tab-text" class="tab active" role="tab" aria-selected="true" aria-controls="panel-text" data-mode="text">Text</button>
+          <button id="tab-document" class="tab" role="tab" aria-selected="false" aria-controls="panel-document" tabindex="-1" data-mode="document">Document</button>
+          <button id="tab-voice" class="tab" role="tab" aria-selected="false" aria-controls="panel-voice" tabindex="-1" data-mode="voice">Voice</button>
+        </div><span id="engine-status" class="engine-status" role="status">Checking engine…</span></div>
+
+        <div id="panel-text" class="mode-panel" role="tabpanel" aria-labelledby="tab-text"><p>Write, paste, or try an example to get started.</p><button id="example" class="text-button">Try an example</button></div>
+        <div id="panel-document" class="mode-panel upload-panel" role="tabpanel" aria-labelledby="tab-document" hidden>
+          <div><strong>Bring your document</strong><p>TXT, Markdown, DOCX, or text-based PDF · Up to 12 MB / 20,000 characters</p><p class="small">Extracts text for review. Original layout is not preserved; scanned PDFs need OCR.</p></div>
+          <label class="file-button">Choose document<input id="document-file" type="file" accept=".txt,.md,.docx,.pdf"></label>
+        </div>
+        <div id="panel-voice" class="mode-panel voice-panel" role="tabpanel" aria-labelledby="tab-voice" hidden>
+          <div><strong>Say it in your own words</strong><p>Select the spoken language below. Record or upload up to 60 seconds.</p><p id="speech-note" class="small">Local speech recognition. Review the transcript before translating.</p></div>
+          <div class="voice-actions"><button id="record" class="secondary">Record voice</button><label class="file-button">Upload audio<input id="audio-file" type="file" accept=".wav,.mp3,.m4a,.mp4,.webm,.ogg,.flac,.aac,audio/*"></label></div>
+        </div>
+
+        <div class="languages">
+          <div class="language-select"><label for="source">FROM</label><select id="source"><option value="ms">Bahasa Melayu</option><option value="ml">Malayalam · മലയാളം</option><option value="en">English</option></select></div>
+          <button id="swap" class="swap" aria-label="Swap languages" title="Swap languages">⇄</button>
+          <div class="language-select"><label for="target">TO</label><select id="target"><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="ml">Malayalam · മലയാളം</option></select></div>
+        </div>
+        <div class="editors">
+          <div class="editor source-editor"><label class="sr-only" for="input">Source text</label><textarea id="input" maxlength="20000" placeholder="Enter your text here…" spellcheck="false"></textarea><div class="editor-footer"><span id="count">0 / 20,000</span><button id="clear" class="text-button">Clear</button></div></div>
+          <div class="editor result-editor"><label class="sr-only" for="output">Translation</label><textarea id="output" placeholder="Your translation will appear here." readonly></textarea><div class="editor-footer"><span id="output-label">A new way to say it.</span><div class="output-actions"><button id="copy" class="text-button" disabled>Copy</button><button id="download" class="text-button" disabled>Download TXT</button></div></div></div>
+        </div>
+        <div class="workspace-bottom"><p id="progress" role="status" aria-live="polite">Ready when you are.</p><div class="translate-actions"><button id="cancel" class="secondary" hidden>Cancel</button><button id="translate" class="primary">Translate text</button></div></div>
+      </section>
+      <div id="message" class="message" role="alert" hidden></div>
+      <div id="warnings" class="warnings" role="status" hidden></div>
+      <section class="footnotes" aria-label="About this translator"><div><span class="note-icon" aria-hidden="true">◇</span><p><strong>Stays on your server</strong>No third-party translation or speech APIs.</p></div><div><span class="note-icon" aria-hidden="true">≋</span><p><strong>A thoughtful first draft</strong>Always review names, numbers, and meaning.</p></div><div><span class="note-icon" aria-hidden="true">◷</span><p><strong>Made for a slower pace</strong>CPU translation can take a little time.</p></div></section>
+    </main>
+    <footer><span>bahasa <span class="footer-separator">/</span> A personal space for understanding.</span><span>Hy-MT3 + Whisper · Self-hosted</span></footer>
+  </div>
+</body>
+</html>
