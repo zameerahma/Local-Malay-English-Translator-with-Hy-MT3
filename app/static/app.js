@@ -10,7 +10,7 @@ function count() { $("count").textContent = `${$("input").value.length.toLocaleS
 function clearResult() {
   $("output").value = ""; completedOutput = false;
   $("copy").disabled = $("download").disabled = true;
-  $("warnings").hidden = true; $("output-label").textContent = "A new way to say it.";
+  $("warnings").hidden = true; $("output-label").textContent = "Waiting for text";
 }
 function setWorking(value, cancellable = false) {
   working = value;
@@ -19,7 +19,7 @@ function setWorking(value, cancellable = false) {
   $("record").disabled = value || !speechInstalled;
   $("cancel").hidden = !value || !cancellable;
   document.querySelectorAll(".tab").forEach((tab) => { tab.disabled = value; });
-  $("translate").textContent = value ? "Working…" : "Translate text";
+  $("translate").textContent = value ? "Working…" : "Translate";
 }
 function activateTab(mode) {
   document.querySelectorAll(".tab").forEach((tab) => {
@@ -40,7 +40,7 @@ document.querySelectorAll(".tab").forEach((tab, index, tabs) => {
   });
 });
 $("input").addEventListener("input", () => { count(); clearResult(); });
-$("clear").addEventListener("click", () => { $("input").value = ""; count(); clearResult(); message(); $("progress").textContent = "Ready when you are."; });
+$("clear").addEventListener("click", () => { $("input").value = ""; count(); clearResult(); message(); $("progress").textContent = "Ready to translate."; });
 $("example").addEventListener("click", () => {
   const examples = { ms: "Selamat pagi! Saya ingin belajar bahasa baharu. Bolehkah anda membantu saya?",
     ml: "നമസ്കാരം! എനിക്ക് ഒരു പുതിയ ഭാഷ പഠിക്കണം. എന്നെ സഹായിക്കാമോ?",
@@ -99,7 +99,7 @@ $("translate").addEventListener("click", async () => {
     }
     if (!completedOutput) throw new Error("The connection ended before translation finished. Please try again.");
     $("output-label").textContent = "Translation complete";
-    $("progress").textContent = "Done. Take a moment to review your translation.";
+    $("progress").textContent = "Done. Review the translation before using it.";
     $("copy").disabled = $("download").disabled = false;
   } catch (error) {
     clearResult();
@@ -184,7 +184,7 @@ async function refreshStatus() {
     const data = await response.json(); speechInstalled = data.speech_ready;
     $("engine-status").textContent = data.model_ready ? (data.busy ? "Engine busy" : "Local engine ready") : "Translation engine offline";
     $("engine-status").classList.toggle("ready", data.model_ready);
-    $("speech-note").textContent = data.speech_ready ? "Local speech recognition. Review the transcript before translating." : "Speech setup is missing. Run the Ubuntu setup script to enable recording and transcription.";
+    $("speech-note").textContent = data.speech_ready ? "Review the transcript below before translating." : "Speech setup is missing. Run the Ubuntu setup script to enable it.";
     if (!working) $("record").disabled = !speechInstalled;
   } catch { $("engine-status").textContent = "Server connection lost"; $("engine-status").classList.remove("ready"); }
 }
