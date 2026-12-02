@@ -24,20 +24,30 @@ No paid translation API, cloud speech service, account, database, or Node.js bui
 
 Resize in the DigitalOcean control panel, then reconnect and check `free -h`. A RAM/CPU-only resize can preserve your current disk size where DigitalOcean offers that option. This project does not resize or bill your server automatically.
 
-## Install on your server
+## Install from the ZIP on your server
 
-Run these commands **inside your SSH session** as your normal sudo-enabled user, such as `zameer`. Stay on Ubuntu 24.04; an OS release upgrade is not required.
+The ZIP includes the app, README, tests, and setup scripts. The models are downloaded separately by the installer. No GitHub connection is needed.
+
+First, on **your Mac**, open Terminal and copy the ZIP to your server. Keep the quotes around the local file path:
 
 ```bash
+scp "/Users/zameer/Documents/ChatGPT/Malay to English Translator/Bahasa-Translator.zip" zameer@157.245.151.211:~/
+```
+
+Then, in your **Ubuntu SSH session**, run these commands as your normal `zameer` user. Resize the Droplet to at least 4 GB RAM before running the setup script; check with `free -h`.
+
+```bash
+free -h
 sudo apt-get update
-sudo apt-get install -y git
-git clone https://github.com/zameerahma/Local-Malay-English-Translator-with-Hy-MT3.git ~/translator
-cd ~/translator
+sudo apt-get install -y unzip
+cd ~
+unzip Bahasa-Translator.zip
+cd translator
 bash scripts/setup-ubuntu.sh
 bash scripts/install-services.sh
 ```
 
-If the GitHub repository is private, authenticate Git on the server first or use an SSH deploy key with read-only access. Do not put a GitHub token into the clone URL.
+The archive creates a `translator` folder in your home directory. If that folder already exists, move it aside or choose a different extraction location before unzipping, so you do not mix versions. Stay on Ubuntu 24.04; an OS release upgrade is not required.
 
 The setup script installs system dependencies with sudo, creates `.venv`, builds pinned revisions of llama.cpp and whisper.cpp with one compilation job, and downloads checksum-verified model files. Expect the first installation to take a while. It can be rerun after an interruption; model downloads use `.part` files and resume. A checksum failure stops installation; remove only the named corrupt `.part` file before retrying.
 
@@ -55,7 +65,7 @@ They start at boot and continue after you disconnect SSH. Run a **single Uvicorn
 In a terminal on **your own computer**, open a separate SSH tunnel:
 
 ```bash
-ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -L 127.0.0.1:8000:127.0.0.1:8000 zameer@YOUR_SERVER_IP
+ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -L 127.0.0.1:8000:127.0.0.1:8000 zameer@157.245.151.211
 ```
 
 Keep this terminal open. Visit **http://localhost:8000** in your browser. You will still enter your SSH password if you use password authentication. Do not open ports 8000 or 8081 in the DigitalOcean or Ubuntu firewall.
@@ -76,7 +86,9 @@ Whisper base is deliberately small. Malayalam recognition can be inaccurate, esp
 
 ## Updates and troubleshooting
 
-Update application code on the server:
+To install a newer ZIP later, copy it to the server and extract it into a **new** folder. Then run its setup and service scripts from that folder. The service installer updates systemd's checkout path. Avoid unzipping over an existing installation.
+
+If you later move this project to GitHub, update application code on the server with:
 
 ```bash
 cd ~/translator
